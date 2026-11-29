@@ -1,9 +1,8 @@
-# Binance Rules - Fetched on 2026-11-28 09:46:30 GMT+8
+# Binance Rules - Fetched on 2026-11-29 12:19:39 GMT+8
 
 DOMAIN,zftksc.cdn-settings.appsflyersdk.com
 DOMAIN,zftksc.launches.appsflyersdk.com
 DOMAIN-KEYWORD,binance
-DOMAIN-SUFFIX,appsflayer.com
 DOMAIN-SUFFIX,binance.cc
 DOMAIN-SUFFIX,binance.charity
 DOMAIN-SUFFIX,binance.cloud
@@ -35,10 +34,8 @@ DOMAIN-SUFFIX,binancezh.sh
 DOMAIN-SUFFIX,binancezh.top
 DOMAIN-SUFFIX,bmwweb.solutions
 DOMAIN-SUFFIX,bnappweb.black
-DOMAIN-SUFFIX,bnappzh.co
 DOMAIN-SUFFIX,bnbchain.org
 DOMAIN-SUFFIX,bnbstatic.com
-DOMAIN-SUFFIX,bnbzh.ac
 DOMAIN-SUFFIX,bntrace.com
 DOMAIN-SUFFIX,bsappapi.cc
 DOMAIN-SUFFIX,bsappapi.com

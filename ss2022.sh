@@ -622,7 +622,7 @@ ${ss_link}
 Clash:
 - {name: "${node_name}", type: ss, server: ${host_plain}, port: ${port}, cipher: ${method}, password: "${password}", udp: true}
 
-Surge/Loon:
+Surge:
 ${node_name} = ss, ${host_plain}, ${port}, encrypt-method=${method}, password=${password}, udp-relay=true, tfo=true
 ===================================================
 

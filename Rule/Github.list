@@ -1,4 +1,4 @@
-# Github Rules - Fetched on 2026-11-28 09:46:29 GMT+8
+# Github Rules - Fetched on 2026-11-29 12:19:39 GMT+8
 
 DOMAIN,copilot-proxy.githubusercontent.com
 DOMAIN,copilot-telemetry-service.githubusercontent.com
@@ -42,9 +42,6 @@ DOMAIN-SUFFIX,gh.io
 DOMAIN-SUFFIX,ghcr.io
 DOMAIN-SUFFIX,ghe.com
 DOMAIN-SUFFIX,git.io
-DOMAIN-SUFFIX,github-atom-io-herokuapp-com.freetls.fastly.net
-DOMAIN-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com
-DOMAIN-SUFFIX,github-cloud.s3.amazonaws.com
 DOMAIN-SUFFIX,github.ai
 DOMAIN-SUFFIX,github.blog
 DOMAIN-SUFFIX,github.career
@@ -52,7 +49,6 @@ DOMAIN-SUFFIX,github.com
 DOMAIN-SUFFIX,github.community
 DOMAIN-SUFFIX,github.dev
 DOMAIN-SUFFIX,github.io
-DOMAIN-SUFFIX,github1s.com
 DOMAIN-SUFFIX,githubapp.com
 DOMAIN-SUFFIX,githubassets.com
 DOMAIN-SUFFIX,githubcopilot.com
@@ -69,8 +65,5 @@ DOMAIN-SUFFIX,npmjs.com
 DOMAIN-SUFFIX,npmjs.org
 DOMAIN-SUFFIX,octocaptcha.com
 DOMAIN-SUFFIX,opensource.guide
-DOMAIN-SUFFIX,rawgit.com
-DOMAIN-SUFFIX,rawgithub.com
 DOMAIN-SUFFIX,repo.new
-DOMAIN-SUFFIX,sourcegraph.com
 DOMAIN-SUFFIX,thegithubshop.com

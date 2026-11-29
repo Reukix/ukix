@@ -1,4 +1,4 @@
-# PayPal Rules - Fetched on 2026-11-28 09:46:30 GMT+8
+# PayPal Rules - Fetched on 2026-11-29 12:19:39 GMT+8
 
 DOMAIN,venmo.s3.amazonaws.com
 DOMAIN-KEYWORD,paypal
@@ -234,7 +234,6 @@ DOMAIN-SUFFIX,venmo.com
 DOMAIN-SUFFIX,venmo.info
 DOMAIN-SUFFIX,venmo.net
 DOMAIN-SUFFIX,venmo.org
-DOMAIN-SUFFIX,venmo.s3.amazonaws.com
 DOMAIN-SUFFIX,webmoneyinfo.com
 DOMAIN-SUFFIX,wiremoneytoirelandwithxoomeasierandcheaper.com
 DOMAIN-SUFFIX,www-paypal.info
