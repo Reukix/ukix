@@ -1,4 +1,4 @@
-# CN Rules - Fetched on 2026-12-01 16:51:13 GMT+8
+# CN Rules - Fetched on 2026-12-02 17:37:36 GMT+8
 
 DOMAIN,2mdn-cn.net
 DOMAIN,2mdn.net
@@ -2074,8 +2074,6 @@ DOMAIN-SUFFIX,123haiwai.com
 DOMAIN-SUFFIX,123hala.com
 DOMAIN-SUFFIX,123hao.com
 DOMAIN-SUFFIX,123huaiyun.com
-DOMAIN-SUFFIX,123juzi.com
-DOMAIN-SUFFIX,123juzi.net
 DOMAIN-SUFFIX,123kanfang.com
 DOMAIN-SUFFIX,123langlang.com
 DOMAIN-SUFFIX,123lm.com
@@ -9166,6 +9164,7 @@ DOMAIN-SUFFIX,95shubao.info
 DOMAIN-SUFFIX,95xiu.com
 DOMAIN-SUFFIX,95ye.com
 DOMAIN-SUFFIX,95yijing.com
+DOMAIN-SUFFIX,95ykf.com
 DOMAIN-SUFFIX,960123.com
 DOMAIN-SUFFIX,960638.com
 DOMAIN-SUFFIX,96090090.com
@@ -20563,6 +20562,9 @@ DOMAIN-SUFFIX,chatnos.com
 DOMAIN-SUFFIX,chatopera.com
 DOMAIN-SUFFIX,chatppt.com
 DOMAIN-SUFFIX,chatqp.net
+DOMAIN-SUFFIX,chatterfly.cn
+DOMAIN-SUFFIX,chatterfly.tencent.com
+DOMAIN-SUFFIX,chatterflycdn.com
 DOMAIN-SUFFIX,chatvgx.com
 DOMAIN-SUFFIX,chatyygpt.com
 DOMAIN-SUFFIX,chawo.com
@@ -21606,6 +21608,7 @@ DOMAIN-SUFFIX,chinahorse.org
 DOMAIN-SUFFIX,chinahosesupply.com
 DOMAIN-SUFFIX,chinahotelgz.com
 DOMAIN-SUFFIX,chinahpa.org
+DOMAIN-SUFFIX,chinahpsy.com
 DOMAIN-SUFFIX,chinahqjjw.com
 DOMAIN-SUFFIX,chinahr.com
 DOMAIN-SUFFIX,chinahrt.com
@@ -64848,6 +64851,7 @@ DOMAIN-SUFFIX,meiyue.com
 DOMAIN-SUFFIX,meiyujt.net
 DOMAIN-SUFFIX,meiyuko.com
 DOMAIN-SUFFIX,meiyuwang.com
+DOMAIN-SUFFIX,meizgd.com
 DOMAIN-SUFFIX,meizhan.com
 DOMAIN-SUFFIX,meizhandian.com
 DOMAIN-SUFFIX,meizhanggui.cc
@@ -74407,7 +74411,9 @@ DOMAIN-SUFFIX,qifeizn.com
 DOMAIN-SUFFIX,qifeng-safety.com
 DOMAIN-SUFFIX,qifeng.com
 DOMAIN-SUFFIX,qifenxiao.com
+DOMAIN-SUFFIX,qifu.com
 DOMAIN-SUFFIX,qifu.me
+DOMAIN-SUFFIX,qifu.tech
 DOMAIN-SUFFIX,qifuip.com
 DOMAIN-SUFFIX,qigonggate.com
 DOMAIN-SUFFIX,qigongworld.net
@@ -84647,6 +84653,7 @@ DOMAIN-SUFFIX,stylechina.com
 DOMAIN-SUFFIX,styles-sys.com
 DOMAIN-SUFFIX,stzc.com
 DOMAIN-SUFFIX,stztz.com
+DOMAIN-SUFFIX,stzy.com
 DOMAIN-SUFFIX,stzzx.com
 DOMAIN-SUFFIX,su-jiao.com
 DOMAIN-SUFFIX,su-long.com
@@ -92583,6 +92590,7 @@ DOMAIN-SUFFIX,victorybio.com
 DOMAIN-SUFFIX,viczz.com
 DOMAIN-SUFFIX,vid12060hl.com
 DOMAIN-SUFFIX,viday.org
+DOMAIN-SUFFIX,vidda.tv
 DOMAIN-SUFFIX,videaba.com
 DOMAIN-SUFFIX,videasoft.com
 DOMAIN-SUFFIX,video-study.com
