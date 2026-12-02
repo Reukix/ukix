@@ -35,6 +35,7 @@ function accountResponse() {
       ads: { boolValue: true },
       catalogue: { stringValue: "free" },
       type: { stringValue: "free" },
+      "pick-and-shuffle": { boolValue: true },
       "server-only-attribute": { stringValue: "keep-me" },
     },
   };
@@ -50,6 +51,7 @@ test("Nebula GET patches account attributes and keeps unrelated attributes", () 
   assert.equal(attributes.ads.boolValue, false);
   assert.equal(attributes.catalogue.stringValue, "premium");
   assert.equal(attributes.type.stringValue, "premium");
+  assert.equal(attributes["pick-and-shuffle"].boolValue, false);
   assert.equal(attributes["server-only-attribute"].stringValue, "keep-me");
 });
 
@@ -100,8 +102,45 @@ test("Legacy bootstrap and customize responses remain supported", () => {
       : output.ucsResponseV0.success.customization.success.accountAttributesSuccess.accountAttributes;
     assert.equal(attributes.ads.boolValue, false);
     assert.equal(attributes.catalogue.stringValue, "premium");
+    assert.equal(attributes["pick-and-shuffle"].boolValue, false);
     if (type === "BootstrapResponse") assert.equal(output.trialsFacadeResponseV1, null);
   }
+});
+
+test("Resolver drops the free-tier queue path while keeping unrelated server features", () => {
+  const feature = (scope, name) => ({
+    propertyId: { scope, name },
+    metadata: { policyId: 999, externalRealm: "server", externalRealmId: "123" },
+    boolValue: { value: true },
+  });
+  const input = {
+    configuration: {
+      configurationAssignmentId: "current-cohort",
+      assignedValues: [
+        feature("ios-feature-queue", "is_queue_entry_point_enabled_for_mft_plus"),
+        feature("ios-feature-queue", "is_track_row_element_enabled"),
+        feature("core-player", "enable_mft_plus_queue"),
+        feature("core-player", "enable_mft_plus_extended_queue"),
+        feature("ios-future-queue", "is_remove_from_queue_enabled_for_mft_plus"),
+        feature("ios-future-queue", "is_reordering_for_mft_plus_allowed"),
+        feature("ios-feature-nowplayingbar", "queue_badge"),
+        feature("core-player", "server_only_flag"),
+      ],
+    },
+  };
+  const { result } = execute(
+    `${host}/remote-config-resolver/v3/configuration`, "POST",
+    encode("ResolveResponse", input),
+  );
+  const config = decode("ResolveResponse", result.body).configuration;
+  assert.equal(config.configurationAssignmentId, "current-cohort");
+  assert.equal(config.assignedValues.some(value =>
+    value.propertyId.scope === "ios-feature-queue" || /mft_plus/.test(value.propertyId.name)
+  ), false, "free-tier queue assignments must not survive the merge");
+  const other = config.assignedValues.find(value => value.propertyId.name === "server_only_flag");
+  assert.equal(other.boolValue.value, true);
+  assert.equal(other.metadata.externalRealmId, 123);
+  assert.ok(config.assignedValues.some(value => value.propertyId.name === "queue_badge"));
 });
 
 test("304, malformed bodies and unsupported methods pass through", () => {
