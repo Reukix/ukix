@@ -100,8 +100,11 @@
         if (livePhoto?.length > 0) {
           obj.data.datas.forEach((itemA) => {
             livePhoto.forEach((itemB) => {
-              if (itemB?.file_id === itemA?.file_id && itemA?.url) {
-                itemA.url = itemA.url.replace(/^https?:\/\/.*\.mp4/g, itemB.url);
+              if (itemB?.file_id === itemA?.file_id && itemA?.url &&
+                typeof itemB?.url === "string" && /^https?:\/\//.test(itemB.url)) {
+                // CDN signatures belong to the complete URL. Keeping the old
+                // query after a signed replacement produces two '?' and a 403.
+                itemA.url = itemB.url;
               }
             });
           });

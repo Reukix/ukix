@@ -139,6 +139,40 @@ test("Xiaohongshu can remove an all-ad video list", () => {
   assert.deepEqual(result.data, []);
 });
 
+test("Xiaohongshu Live Photo saves use the matching complete signed video URL", () => {
+  const url = "https://edith.xiaohongshu.com/api/sns/v1/note/live_photo/save";
+  const cached = [
+    { file_id: "photo-a", video_id: "video-a", url: "https://sns-video-v4.xhscdn.com/stream/a.mp4?sign=new-a&t=200&trid=source-a" },
+    { file_id: "photo-b", video_id: "video-b", url: "https://sns-video-v4.xhscdn.com/stream/b.mp4?sign=new-b&t=200&trid=source-b" },
+  ];
+  const original = { code: 0, success: true, msg: "成功", data: { datas: [
+    { file_id: "photo-b", video_id: "video-b", error_code: 0, url: "https://save.xhscdn.com/b.mp4?sign=old-b&t=100" },
+    { file_id: "photo-a", video_id: "video-a", error_code: 0, url: "https://save.xhscdn.com/a.mp4?sign=old-a&t=100" },
+    { file_id: "other-photo", video_id: "other-video", error_code: 0, url: "https://save.xhscdn.com/other.mp4?sign=keep" },
+  ] } };
+  const result = JSON.parse(run("js/adblock/xiaohongshu.js", {
+    url, body: JSON.stringify(original), cache: new Map([["redBookLivePhoto", JSON.stringify(cached)]]),
+  }).body);
+  const expected = JSON.parse(JSON.stringify(original));
+  expected.data.datas[0].url = cached[1].url;
+  expected.data.datas[1].url = cached[0].url;
+  assert.deepEqual(result, expected);
+  for (const item of result.data.datas) assert.equal(item.url.split("?").length, 2);
+});
+
+test("Xiaohongshu Live Photo saves keep original URLs when cached URLs are unusable", () => {
+  const url = "https://edith.xiaohongshu.com/api/sns/v1/note/live_photo/save";
+  for (const cachedURL of [null, {}, "", "not-a-url"]) {
+    unchanged(run("js/adblock/xiaohongshu.js", {
+      url,
+      body: JSON.stringify({ code: 0, success: true, data: { datas: [
+        { file_id: "photo-a", url: "https://save.xhscdn.com/a.mp4?sign=keep" },
+      ] } }),
+      cache: new Map([["redBookLivePhoto", JSON.stringify([{ file_id: "photo-a", url: cachedURL }])]]),
+    }));
+  }
+});
+
 test("Xiaohongshu keeps normal notes with empty ad metadata and ordinary note attributes", () => {
   const fixture = { data: [
     { id: "normal", model_type: "note", ads_info: null, card_icon: {}, note_attributes: ["normal"] },
