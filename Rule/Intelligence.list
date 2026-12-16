@@ -1,4 +1,4 @@
-# Intelligence Rules - Fetched on 2026-12-15 22:33:43 GMT+8
+# Intelligence Rules - Fetched on 2026-12-16 16:53:35 GMT+8
 
 DOMAIN,ai.google.dev
 DOMAIN,aicode.clients.google.com
@@ -140,6 +140,7 @@ DOMAIN-SUFFIX,edgeservices.bing.com
 DOMAIN-SUFFIX,featuregates.org
 DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,flow.google.com
+DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,gateway.icloud.com
 DOMAIN-SUFFIX,geller-pa.googleapis.com
 DOMAIN-SUFFIX,gemini.google
