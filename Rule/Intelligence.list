@@ -1,4 +1,4 @@
-# Intelligence Rules - Fetched on 2026-12-16 16:53:35 GMT+8
+# Intelligence Rules - Fetched on 2026-12-17 08:44:50 GMT+8
 
 DOMAIN,ai.google.dev
 DOMAIN,aicode.clients.google.com
@@ -194,6 +194,7 @@ DOMAIN-SUFFIX,opal.google.com
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,openai.org
+DOMAIN-SUFFIX,openaifoundation.org
 DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,perplexity.com
