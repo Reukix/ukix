@@ -362,7 +362,7 @@
   }
   function response(body, status, format) {
     const headers = { ...($response.headers || {}) };
-    for (const key of Object.keys(headers)) if (["content-length", "content-encoding", "transfer-encoding", "content-type", "etag"].includes(key.toLowerCase())) delete headers[key];
+    for (const key of Object.keys(headers)) if (["content-length", "content-encoding", "transfer-encoding", "content-type", "cache-control", "etag"].includes(key.toLowerCase())) delete headers[key];
     headers["Content-Type"] = format === "json" ? "application/json; charset=utf-8" : "application/x-protobuf";
     headers["Cache-Control"] = "private, no-store";
     return { status, headers, body };

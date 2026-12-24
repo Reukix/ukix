@@ -4933,7 +4933,7 @@ const OVERRIDE_ASSIGNED_VALUES = [
       externalRealmId: "1115129",
     },
     boolValue: {
-      value: true,
+      value: false,
     },
   },
   {
@@ -5595,7 +5595,7 @@ const OVERRIDE_ASSIGNED_VALUES = [
       externalRealmId: "1174191",
     },
     boolValue: {
-      value: true,
+      value: false,
     },
   },
   {
@@ -6203,7 +6203,7 @@ const OVERRIDE_ASSIGNED_VALUES = [
       externalRealmId: "1227982",
     },
     boolValue: {
-      value: true,
+      value: false,
     },
   },
   {
@@ -7319,7 +7319,7 @@ const OVERRIDE_ASSIGNED_VALUES = [
       externalRealmId: "1259113",
     },
     boolValue: {
-      value: true,
+      value: false,
     },
   },
   {
@@ -7439,7 +7439,7 @@ const OVERRIDE_ASSIGNED_VALUES = [
       externalRealmId: "1261510",
     },
     boolValue: {
-      value: true,
+      value: false,
     },
   },
   {
@@ -7453,7 +7453,7 @@ const OVERRIDE_ASSIGNED_VALUES = [
       externalRealmId: "1261510",
     },
     boolValue: {
-      value: true,
+      value: false,
     },
   },
   {
@@ -9109,7 +9109,7 @@ const OVERRIDE_ASSIGNED_VALUES = [
       externalRealmId: "1162495",
     },
     boolValue: {
-      value: true,
+      value: false,
     },
   },
   {
@@ -9123,7 +9123,7 @@ const OVERRIDE_ASSIGNED_VALUES = [
       externalRealmId: "1162495",
     },
     boolValue: {
-      value: true,
+      value: false,
     },
   },
   {
@@ -9151,7 +9151,7 @@ const OVERRIDE_ASSIGNED_VALUES = [
       externalRealmId: "1162495",
     },
     intValue: {
-      value: 750,
+      value: 0,
     },
   },
   {
@@ -14559,7 +14559,7 @@ const OVERRIDE_ASSIGNED_VALUES = [
       externalRealmId: "1258556",
     },
     boolValue: {
-      value: true,
+      value: false,
     },
   },
   {
@@ -16451,20 +16451,6 @@ const blacklist = [
   },
   {
     propertyId: {
-      scope: "ios-feature-contextualshuffle",
-      name: "is_enabled_for_on_demand_trial",
-    },
-    metadata: {
-      policyId: "194505",
-      externalRealm: "exp-planner",
-      externalRealmId: "1226379",
-    },
-    boolValue: {
-      value: true,
-    },
-  },
-  {
-    propertyId: {
       scope: "ios-remoteconfiguration-bootstrap-impl",
       name: "login_trials_enabled",
     },
@@ -16484,20 +16470,6 @@ const blacklist = [
       policyId: "306423",
       externalRealm: "exp-planner",
       externalRealmId: "1216800",
-    },
-    boolValue: {
-      value: true,
-    },
-  },
-  {
-    propertyId: {
-      scope: "ios-feature-contextualshuffle",
-      name: "is_enabled_for_on_demand_trial",
-    },
-    metadata: {
-      policyId: "194505",
-      externalRealm: "exp-planner",
-      externalRealmId: "1226379",
     },
     boolValue: {
       value: true,
@@ -16553,7 +16525,7 @@ function patchSpotifyConfiguration(url, method, binaryBody) {
       throw new Error("nebula response has no account attributes");
     }
     modifyAttributes(message.accountAttributes);
-    console.log("spotify-proto 2026.12.02: nebula account attributes patched");
+    console.log("spotify-proto 2026.12.24: nebula account attributes patched");
   } else if (
     path === "/remote-config-resolver/v3/configuration" && method === "POST"
   ) {
@@ -16565,7 +16537,7 @@ function patchSpotifyConfiguration(url, method, binaryBody) {
     }
     // New clients ship flags unknown to this script. Keep those server values.
     overrideAssignedValues(values, true);
-    console.log("spotify-proto 2026.12.02: resolver configuration patched");
+    console.log("spotify-proto 2026.12.24: resolver configuration patched");
   } else if (path === "/bootstrap/v1/bootstrap" && method === "POST") {
     type = root.lookupType("BootstrapResponse");
     message = type.decode(binaryBody);
@@ -16575,7 +16547,7 @@ function patchSpotifyConfiguration(url, method, binaryBody) {
       customization.resolveSuccess.configuration.assignedValues,
     );
     delete message.trialsFacadeResponseV1;
-    console.log("spotify-proto 2026.12.02: bootstrap patched");
+    console.log("spotify-proto 2026.12.24: bootstrap patched");
   } else if (
     path === "/user-customization-service/v1/customize" && method === "POST"
   ) {
@@ -16585,7 +16557,7 @@ function patchSpotifyConfiguration(url, method, binaryBody) {
       message.success.accountAttributesSuccess.accountAttributes,
       message.success.resolveSuccess.configuration.assignedValues,
     );
-    console.log("spotify-proto 2026.12.02: customize patched");
+    console.log("spotify-proto 2026.12.24: customize patched");
   } else {
     console.log(`spotify-proto: unsupported request ${method} ${path}`);
     return;

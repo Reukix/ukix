@@ -99,7 +99,7 @@ test("JSON lyrics preserve official fields and receive the same bilingual altern
 
 test("a protobuf request with a JSON 404 receives independently encoded word lyrics after strict matching", async () => {
   const calls = [];
-  const { result } = await run({ status: 404, body: '{"error":{"status":404}}', responseHeaders: { "Content-Type": "application/json", "Content-Encoding": "br", ETag: "stale" }, requestHeaders: { Accept: "application/protobuf", Authorization: "Bearer fixture", Cookie: "fixture", "Client-Token": "fixture" }, http: (req, cb) => {
+  const { result } = await run({ status: 404, body: '{"error":{"status":404}}', responseHeaders: { "Content-Type": "application/json", "Content-Encoding": "br", "cache-control": "public, max-age=3600", ETag: "stale" }, requestHeaders: { Accept: "application/protobuf", Authorization: "Bearer fixture", Cookie: "fixture", "Client-Token": "fixture" }, http: (req, cb) => {
     calls.push(req);
     for (const h of Object.keys(req.headers)) assert.ok(!/authorization|cookie|client-token/i.test(h));
     assert.equal(req["auto-cookie"], false);
@@ -109,6 +109,8 @@ test("a protobuf request with a JSON 404 receives independently encoded word lyr
   } });
   assert.equal(result.status, 200);
   assert.equal(result.headers["Content-Encoding"], undefined);
+  assert.equal(result.headers["cache-control"], undefined);
+  assert.equal(result.headers["Cache-Control"], "private, no-store");
   assert.equal(result.headers.ETag, undefined);
   const lyrics = payload(Buffer.from(result.body), 1), line = payload(lyrics, 2);
   assert.equal(field(lyrics, 1, 0).value, 2);

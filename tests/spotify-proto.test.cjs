@@ -164,17 +164,65 @@ test("Quantumult X receives a correctly sized binary response", () => {
   assert.equal(attributes.ads.boolValue, false);
 });
 
+test("Resolver disables preroll ad fetch, playback blocking and ad tracking flags", () => {
+  const input = {
+    configuration: {
+      configurationAssignmentId: "ad-flags-check",
+      assignedValues: [{
+        propertyId: { scope: "core-ads", name: "always_keep_preroll_slot_filled" },
+        metadata: { policyId: 1, externalRealm: "server", externalRealmId: "1" },
+        boolValue: { value: true },
+      }],
+    },
+  };
+  const { result } = execute(
+    `${host}/remote-config-resolver/v3/configuration`,
+    "POST",
+    encode("ResolveResponse", input),
+  );
+  const byKey = new Map(
+    decode("ResolveResponse", result.body).configuration.assignedValues.map(
+      (v) => [`${v.propertyId.scope}::${v.propertyId.name}`, v],
+    ),
+  );
+  for (const key of [
+    "core-ads::always_keep_preroll_slot_filled",
+    "core-ads::mark_last_ad_break_time_for_preroll",
+    "core-ads::enable_ad_request_metrics",
+    "core-ads::music_adt_enabled",
+    "core-podcast-ads::video_support",
+    "core-podcast-ads::send_ad_opportunity_event",
+    "core-podcast-ads::fetch_cold_start_preroll_ad",
+    "core-podcast-ads-feature::enable_podcast_inter_episode_cold_start_preroll",
+    "ios-feature-ads::comscore_enabled",
+  ]) {
+    assert.equal(byKey.get(key)?.boolValue?.value, false, `${key} should be false`);
+  }
+  assert.equal(
+    byKey.get("core-podcast-ads-feature::podcast_preroll_ad_playback_blocking_duration")?.intValue?.value,
+    0,
+  );
+});
+
 test("Module matches new endpoints, query strings, ports and regional hosts", () => {
   const moduleText = fs.readFileSync(path.join(__dirname, "../Script/Spotify.sgmodule"), "utf8");
   const pattern = new RegExp(moduleText.match(/^spotify-proto = .*?pattern=([^,]+)/m)[1]);
   const headerPattern = new RegExp(moduleText.match(/^http-request (\S+) header-del if-none-match$/m)[1]);
+  const adsMapLine = moduleText.split("\n").find((line) => line.includes("/ads\\/") && line.includes("data-type=text"));
+  assert.ok(adsMapLine, "Map Local rule for /ads/v*/ads must exist");
+  const adsPattern = new RegExp(adsMapLine.split(" data-type=")[0]);
   for (const hostname of ["gae2-spclient.spotify.com:443", "spclient.wg.spotify.com:443", "gae2-spclient.wg.spotify.com"]) {
     for (const endpoint of ["nebula/v1/configuration/attributes", "remote-config-resolver/v3/configuration"]) {
       const url = `https://${hostname}/${endpoint}?revision=2`;
       assert.ok(pattern.test(url));
       assert.ok(headerPattern.test(url));
     }
+    for (const adsPath of ["ads/v3/ads?slots=preroll", "ads/v3/ads?slots=marquee", "ads/v3/ads"]) {
+      assert.ok(adsPattern.test(`https://${hostname}/${adsPath}`), `${hostname}/${adsPath}`);
+    }
   }
   assert.equal(pattern.test(`${host}/remote-config-resolver/v3/unauth/configuration`), false);
   assert.equal(pattern.test("https://example.com/nebula/v1/configuration/attributes"), false);
+  assert.equal(adsPattern.test("https://gae2-spclient.spotify.com.evil.example/ads/v3/ads?slots=preroll"), false);
+  assert.equal(adsPattern.test(`${host}/ads/v3/ads/other`), false);
 });
