@@ -1,4 +1,4 @@
-# FuckAds Rules - Fetched on 2026-12-26 07:18:34 GMT+8
+# FuckAds Rules - Fetched on 2026-12-27 06:37:48 GMT+8
 
 DOMAIN,1500020991.vodplayer.wxamedia.com
 DOMAIN,1500022744.vodplayer.wxamedia.com
@@ -33,6 +33,7 @@ DOMAIN,ad.iot.360.cn
 DOMAIN,ad.jia.360.cn
 DOMAIN,ad.life.360.cn
 DOMAIN,ad.maoyan.com
+DOMAIN,ad.nbxskeji.com
 DOMAIN,ad.partner.gifshow.com
 DOMAIN,ad.player.baidu.com
 DOMAIN,ad.qingting.fm
@@ -295,10 +296,12 @@ DOMAIN,business-api.tiktok.com
 DOMAIN,c.bidtoolads.com
 DOMAIN,c.etoolads.cn
 DOMAIN,c.evidon.com
+DOMAIN,c.gdt.qq.com
 DOMAIN,c.gj.qq.com
 DOMAIN,c.kuaiduizuoye.com
 DOMAIN,c.sayhi.360.cn
 DOMAIN,c2.gdt.qq.com
+DOMAIN,c3.gdt.qq.com
 DOMAIN,canvas-cdn.gdt.qq.com
 DOMAIN,catalog.fjwhcbsh.com
 DOMAIN,cbjs.baidu.com
@@ -698,6 +701,7 @@ DOMAIN,qzs.gdtimg.com
 DOMAIN,recmd-cmp.hismarttv.com
 DOMAIN,recommend-drcn.hms.dbankcloud.cn
 DOMAIN,report.dxunion.cn
+DOMAIN,report.shunchangzhixing.com
 DOMAIN,report.tencentmusic.com
 DOMAIN,report.tv.kohesport.qq.com
 DOMAIN,res.hubcloud.com.cn
@@ -729,6 +733,7 @@ DOMAIN,samsungads.com
 DOMAIN,saxysec.com
 DOMAIN,scs.openspeech.cn
 DOMAIN,sdk-ab-config.qquanquan.com
+DOMAIN,sdk-adx.shanghailingye.cn
 DOMAIN,sdk-cache.video.ptqy.gitv.tv
 DOMAIN,sdk-track.66mobi.com
 DOMAIN,sdk.1rtb.net
@@ -752,6 +757,7 @@ DOMAIN,sdkconfig.ad.intl.xiaomi.com
 DOMAIN,sdkconfig.ad.xiaomi.com
 DOMAIN,sdkconfig.play.aiseet.atianqi.com
 DOMAIN,sdkconfig.video.qq.com
+DOMAIN,sdkg.fancyapi.com
 DOMAIN,sdklog.zhangyuyidong.cn
 DOMAIN,sdkoptedge.chinanetcenter.com
 DOMAIN,sdkreport.e.qq.com
@@ -769,6 +775,7 @@ DOMAIN,service.changhong.upgrade2.huan.tv
 DOMAIN,service.vmos.cn
 DOMAIN,sf16-static.i18n-pglstatp.com
 DOMAIN,sf3-fe-tos.pglstatp-toutiao.com
+DOMAIN,sf6-fe-tos.pglstatp-toutiao.com
 DOMAIN,shihuo-new.log.shihuocdn.cn
 DOMAIN,shihuo.log.shihuocdn.cn
 DOMAIN,shouji.sogou.com
@@ -789,6 +796,7 @@ DOMAIN,stat.dongqiudi.com
 DOMAIN,stat.y.qq.com
 DOMAIN,static-s.iqiyi.com
 DOMAIN,static.ads-twitter.com
+DOMAIN,static.fancyapi.com
 DOMAIN,statichf.shihuocdn.cn
 DOMAIN,statics.woozooo.com
 DOMAIN,stats.wp.com
@@ -829,6 +837,7 @@ DOMAIN,tj.b.qq.com
 DOMAIN,tj.video.qq.com
 DOMAIN,tk.anythinktech.com
 DOMAIN,tk.statisticslinks.com
+DOMAIN,tm.sigmob.cn
 DOMAIN,tmead.y.qq.com
 DOMAIN,tmeadcomm.y.qq.com
 DOMAIN,tmfmazu-wangka.m.qq.com
@@ -865,6 +874,7 @@ DOMAIN,tracker.gitee.com
 DOMAIN,tracking-adnet.vivo.com.cn
 DOMAIN,tracking.miui.com
 DOMAIN,tracking.rus.miui.com
+DOMAIN,tstatic.66mobi.com
 DOMAIN,tuiguang.meitu.com
 DOMAIN,tvapp.hpplay.cn
 DOMAIN,tvuser-ch.cedock.com
@@ -880,6 +890,7 @@ DOMAIN,udcm.yahoo.com
 DOMAIN,uedas.qidian.com
 DOMAIN,uhabo.com
 DOMAIN,ulog-sdk.gifshow.com
+DOMAIN,ulog-sdk.ksapisrv.com
 DOMAIN,ulogjs.gifshow.com
 DOMAIN,ulogs.umeng.com
 DOMAIN,ulogs.umengcloud.com
@@ -888,6 +899,7 @@ DOMAIN,umengjmacs.m.taobao.com
 DOMAIN,umini.shujupie.com
 DOMAIN,union-mlog.bigda.com
 DOMAIN,union-record.oss-cn-zhangjiakou.aliyuncs.com
+DOMAIN,union.eff.qq.com
 DOMAIN,unityads.unity3d.com
 DOMAIN,upc.zztfly.com
 DOMAIN,update.avlyun.sec.miui.com
@@ -901,6 +913,7 @@ DOMAIN,utoken.umeng.com
 DOMAIN,v.110route.cn
 DOMAIN,v.adintl.cn
 DOMAIN,v.adx.hubcloud.com.cn
+DOMAIN,v.gdt.qq.com
 DOMAIN,v1-ad.video.yximgs.com
 DOMAIN,v2-ad.video.yximgs.com
 DOMAIN,v2-api-channel-launcher.hismarttv.com
@@ -909,6 +922,7 @@ DOMAIN,v2.reachmax.cn
 DOMAIN,v2mi.gdt.qq.com
 DOMAIN,v3-ad.video.yximgs.com
 DOMAIN,v3.gdt.qq.com
+DOMAIN,v3mi.gdt.qq.com
 DOMAIN,vd6.l.qq.com
 DOMAIN,vi.l.qq.com
 DOMAIN,video-ad.sm.cn
@@ -984,6 +998,7 @@ DOMAIN-SUFFIX,analytics.meituan.net
 DOMAIN-SUFFIX,d.meituan.net
 DOMAIN-SUFFIX,data.hicloud.com
 DOMAIN-SUFFIX,dreport.meituan.net
+DOMAIN-SUFFIX,fancyapi.com
 DOMAIN-SUFFIX,mads.meituan.com
 DOMAIN-SUFFIX,mcdn.bilivideo.cn
 DOMAIN-SUFFIX,mcdn.bilivideo.com
@@ -991,6 +1006,7 @@ DOMAIN-SUFFIX,meituan.xn
 DOMAIN-SUFFIX,meituan.yoga
 DOMAIN-SUFFIX,meituangov.cn
 DOMAIN-SUFFIX,mountaintoys.cn
+DOMAIN-SUFFIX,pglstatp-toutiao.com
 DOMAIN-SUFFIX,report.meituan.com
 DOMAIN-SUFFIX,szbdyd.com
 DOMAIN-SUFFIX,ubixioe.com
