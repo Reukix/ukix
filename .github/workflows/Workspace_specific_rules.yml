@@ -163,6 +163,7 @@ jobs:
             'openai', 'google-gemini', 'google-deepmind', 'anthropic', 'github-copilot',
             'xai', 'groq', 'perplexity', 'cursor', 'windsurf', 'jetbrains-ai',
             'huggingface', 'poe', 'bytedance-ai-!cn', 'apple-intelligence', 'manus',
+            'meta-ai',
           ];
 
           const outputs = [
@@ -191,10 +192,9 @@ jobs:
                 'DOMAIN,self.events.data.microsoft.com',
                 'DOMAIN,in.appcenter.ms',
                 // Muse and Meta AI
-                'DOMAIN-SUFFIX,muse.ai',
-                'DOMAIN-SUFFIX,meta.ai',
                 'DOMAIN-SUFFIX,meta.com',
                 'DOMAIN-SUFFIX,metademolab.com',
+                'DOMAIN-SUFFIX,llamameta.net',
                 // Grok authentication and telemetry
                 'DOMAIN,api3.siftscience.com',
                 'DOMAIN,xai.chronosphere.io',
@@ -252,6 +252,7 @@ jobs:
                 'PROCESS-NAME,/Applications/ChatGPT.app/',
                 'PROCESS-NAME,/Applications/ChatGPT Classic.app/',
                 'PROCESS-NAME,/Applications/Antigravity.app/',
+                'PROCESS-NAME,/Applications/Muse.app/',
                 'PROCESS-NAME,/opt/homebrew/bin/codex',
                 'PROCESS-NAME,/opt/homebrew/bin/claude',
                 'PROCESS-NAME,ChatGPT',
@@ -605,15 +606,19 @@ jobs:
                 'bfe-networks.com', 'www.douyin.com', 'video.douyinvod.com',
                 'video.douyincdn.com', 'www.taobao.com', 'pay.alipay.com',
                 'weixin.qq.com', 'www.meituan.com',
+                'senmuse.com', 'musetransfer.com', 'muse.ltd',
               ].map(host => [host, 'DIRECT']),
               ...[
                 'chatgpt.com', 'claude.ai', 'gemini.google.com', 'grok.com', 'muse.ai',
+                'platform.muse.ai', 'hatch.metaaivm.com', 'cf.metaaiusercontent.com',
                 'copilot.microsoft.com', 'api.githubcopilot.com', 'copilot.cloud.microsoft',
                 'api.groq.com', 'perplexity.ai', 'pplx.ai', 'grok.x.com',
                 'api.cursor.com', 'codeium.com', 'windsurf.com', 'grazie.ai',
                 'huggingface.co', 'hf.co', 'poe.com', 'coze.com', 'trae.ai',
                 'manus.im', 'static.manuscdn.com', 'api.mistral.ai', 'midjourney.com',
-                'suno.com', 'meta.ai', 'guzzoni.apple.com',
+                'suno.com', 'meta.ai', 'api.meta.ai', 'hatch-api.meta.ai',
+                'auth.meta.com', 'ai.meta.com', 'vibes.ai', 'api.llama.com',
+                'download.llamameta.net', 'guzzoni.apple.com',
               ].map(host => [host, 'Intelligence']),
               ...[
                 'www.facebook.com', 'www.instagram.com', 'www.youtube.com',
@@ -622,6 +627,7 @@ jobs:
                 'developers.cloudflare.com', 'demo.workers.dev', 'demo.pages.dev',
                 'static.r2.dev', 'cloudflare-dns.com', 'browserleaks.com', 'net.coffee',
                 'x.com', 'twitter.com', 'github.com', 'www.google.com',
+                'steamusercontent.com',
               ].map(host => [host, 'Proxy']),
               ['api.spotify.com', 'Spotify'],
               ['www.apple.com', 'Apple'],
