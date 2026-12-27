@@ -195,6 +195,7 @@ jobs:
                 'DOMAIN-SUFFIX,meta.com',
                 'DOMAIN-SUFFIX,metademolab.com',
                 'DOMAIN-SUFFIX,llamameta.net',
+                'DOMAIN,graph.facebook.com',
                 // Grok authentication and telemetry
                 'DOMAIN,api3.siftscience.com',
                 'DOMAIN,xai.chronosphere.io',
@@ -618,7 +619,7 @@ jobs:
                 'manus.im', 'static.manuscdn.com', 'api.mistral.ai', 'midjourney.com',
                 'suno.com', 'meta.ai', 'api.meta.ai', 'hatch-api.meta.ai',
                 'auth.meta.com', 'ai.meta.com', 'vibes.ai', 'api.llama.com',
-                'download.llamameta.net', 'guzzoni.apple.com',
+                'download.llamameta.net', 'graph.facebook.com', 'guzzoni.apple.com',
               ].map(host => [host, 'Intelligence']),
               ...[
                 'www.facebook.com', 'www.instagram.com', 'www.youtube.com',
