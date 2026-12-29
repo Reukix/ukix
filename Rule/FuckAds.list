@@ -1,4 +1,4 @@
-# FuckAds Rules - Fetched on 2026-12-28 06:46:35 GMT+8
+# FuckAds Rules - Fetched on 2026-12-29 10:10:00 GMT+8
 
 DOMAIN,1500020991.vodplayer.wxamedia.com
 DOMAIN,1500022744.vodplayer.wxamedia.com
@@ -97,7 +97,6 @@ DOMAIN,ads.adfunlink.com
 DOMAIN,ads.auctions.yahoo.com
 DOMAIN,ads.cup.com.cn
 DOMAIN,ads.finance.yahoo.com
-DOMAIN,ads.google.cn
 DOMAIN,ads.huan.tv
 DOMAIN,ads.huantest.com
 DOMAIN,ads.icloseli.cn
@@ -126,7 +125,6 @@ DOMAIN,adse.test.ximalaya.com
 DOMAIN,adse.wsa.ximalaya.com
 DOMAIN,adse.ximalaya.com
 DOMAIN,adsebs.ximalaya.com
-DOMAIN,adsense.google.cn
 DOMAIN,adserver.unityads.unity3d.com
 DOMAIN,adservice.google.com
 DOMAIN,adservice.sigmob.cn
@@ -203,6 +201,7 @@ DOMAIN,analysis.chatglm.cn
 DOMAIN,analysis.yozocloud.cn
 DOMAIN,analytics-api.samsunghealthcn.com
 DOMAIN,analytics.adjust.cn
+DOMAIN,analytics.map.qq.com
 DOMAIN,analytics.oceanengine.com
 DOMAIN,analytics.pinterest.com
 DOMAIN,analytics.pointdrive.linkedin.com
@@ -210,6 +209,7 @@ DOMAIN,analytics.query.yahoo.com
 DOMAIN,analytics.rayjump.com
 DOMAIN,analytics.s3.amazonaws.com
 DOMAIN,analytics.tiktok.com
+DOMAIN,analytics.us.tiktok.com
 DOMAIN,analytics.woozooo.com
 DOMAIN,analyticsengine.s3.amazonaws.com
 DOMAIN,analyze.lemurbrowser.com
@@ -272,6 +272,7 @@ DOMAIN,bdapi-ads.realmemobile.com
 DOMAIN,bdapi-in-ads.realmemobile.com
 DOMAIN,bdapi.ads.oppomobile.com
 DOMAIN,bdcdncnc.inter.71edge.com
+DOMAIN,bdlog.tanx.com
 DOMAIN,beacon-api.aliyuncs.com
 DOMAIN,beacon.qq.com
 DOMAIN,beaconcdn.qq.com
@@ -281,13 +282,14 @@ DOMAIN,bes-mtj.baidu.com
 DOMAIN,bgg.baidu.com
 DOMAIN,bianxian.com
 DOMAIN,bid.shanghailingye.cn
-DOMAIN,biz.weibo.com
 DOMAIN,bj-td-menta-01-callback.advlion.com
 DOMAIN,bj.ad.track.66mobi.com
 DOMAIN,books-analytics-events.apple.com
 DOMAIN,boost-cmp.hismarttv.com
 DOMAIN,bootpreload.uve.weibo.com
+DOMAIN,bootrealtime.uve.weibo.com
 DOMAIN,brandadsstatic.vivo.com.cn
+DOMAIN,brandvideo.biz.weibo.com
 DOMAIN,browser.events.data.msn.cn
 DOMAIN,browser.events.data.msn.com
 DOMAIN,browsercfg-drcn.cloud.dbankcloud.cn
@@ -319,6 +321,7 @@ DOMAIN,cdn.liftoff-creatives.io
 DOMAIN,cdn.ynuf.aliapp.org
 DOMAIN,cfg.imtt.qq.com
 DOMAIN,chat1.jd.com
+DOMAIN,cheka.biz.weibo.com
 DOMAIN,chiq-cloud.com
 DOMAIN,ck.ads.oppomobile.com
 DOMAIN,click.chinaliftoff.io
@@ -392,6 +395,7 @@ DOMAIN,events-drcn.op.dbankcloud.cn
 DOMAIN,events.reddit.com
 DOMAIN,events.redditmedia.com
 DOMAIN,eventv1.leidong.rayenergytech.com
+DOMAIN,ex.m.jd.com
 DOMAIN,fancyapi.com
 DOMAIN,fclog.baidu.com
 DOMAIN,feed-image.baidu.com
@@ -410,7 +414,6 @@ DOMAIN,g.fancyapi.com
 DOMAIN,g2.ganjing.world
 DOMAIN,game.loveota.com
 DOMAIN,gdfp.gifshow.com
-DOMAIN,gemini.yahoo.com
 DOMAIN,geo.yahoo.com
 DOMAIN,getui.cn
 DOMAIN,ggx.cmvideo.cn
@@ -472,6 +475,7 @@ DOMAIN,iadsdk.apple.com
 DOMAIN,ifacelog.iqiyi.com
 DOMAIN,ifs.tanx.com
 DOMAIN,ii.gdt.qq.com
+DOMAIN,im-x.jd.com
 DOMAIN,image-ad.sm.cn
 DOMAIN,image.hpplay.cn
 DOMAIN,images.outbrainimg.com
@@ -501,6 +505,7 @@ DOMAIN,jpush.cn
 DOMAIN,jpush.html5.qq.com
 DOMAIN,jpush.io
 DOMAIN,jswebcollects.kugou.com
+DOMAIN,kadmimage.biz.weibo.com
 DOMAIN,kde.qq.com
 DOMAIN,kepler.jd.com
 DOMAIN,kl.67it.com
@@ -687,6 +692,8 @@ DOMAIN,plbslog.umeng.com
 DOMAIN,pms.mb.qq.com
 DOMAIN,policy.video.ptqy.gitv.tv
 DOMAIN,pos.baidu.com
+DOMAIN,preload-click.uve.weibo.com
+DOMAIN,preload-impression.uve.weibo.com
 DOMAIN,prod-mediate-events.applovin.com
 DOMAIN,prom-sdkv2.jysper.net
 DOMAIN,promotion-partner.kuaishou.com
@@ -749,9 +756,12 @@ DOMAIN,sdk.hzzfcm.com
 DOMAIN,sdk.markmedia.com.cn
 DOMAIN,sdk.mobads.adwangmai.com
 DOMAIN,sdk.zhangyuyidong.cn
+DOMAIN,sdkaction.biz.weibo.com
 DOMAIN,sdkapi.cloooud.com
 DOMAIN,sdkapp.uve.weibo.com
 DOMAIN,sdkauth.hpplay.cn
+DOMAIN,sdkclick.biz.weibo.com
+DOMAIN,sdkclick.uve.weibo.com
 DOMAIN,sdkconf.avlyun.com
 DOMAIN,sdkconfig.ad.intl.xiaomi.com
 DOMAIN,sdkconfig.ad.xiaomi.com
@@ -759,6 +769,7 @@ DOMAIN,sdkconfig.play.aiseet.atianqi.com
 DOMAIN,sdkconfig.video.qq.com
 DOMAIN,sdkg.fancyapi.com
 DOMAIN,sdklog.zhangyuyidong.cn
+DOMAIN,sdkmonitor.biz.weibo.com
 DOMAIN,sdkoptedge.chinanetcenter.com
 DOMAIN,sdkreport.e.qq.com
 DOMAIN,sdktmp.hubcloud.com.cn
@@ -769,6 +780,7 @@ DOMAIN,search5-search-hl.ixigua.com
 DOMAIN,search5-search.ixigua.com
 DOMAIN,securemetrics.apple.com
 DOMAIN,securepubads.g.doubleclick.net
+DOMAIN,seeds-sina.xycdn.com
 DOMAIN,sensors-log.dongqiudi.com
 DOMAIN,sentry.music.163.com
 DOMAIN,service.changhong.upgrade2.huan.tv
@@ -776,6 +788,7 @@ DOMAIN,service.vmos.cn
 DOMAIN,sf16-static.i18n-pglstatp.com
 DOMAIN,sf3-fe-tos.pglstatp-toutiao.com
 DOMAIN,sf6-fe-tos.pglstatp-toutiao.com
+DOMAIN,sh.jd.com
 DOMAIN,shihuo-new.log.shihuocdn.cn
 DOMAIN,shihuo.log.shihuocdn.cn
 DOMAIN,shouji.sogou.com
@@ -804,6 +817,7 @@ DOMAIN,statsigapi.net
 DOMAIN,stg-data.ads.heytapmobi.com
 DOMAIN,stun.hitv.com
 DOMAIN,success.ctobsnssdk.com
+DOMAIN,sugar.zhihu.com
 DOMAIN,supply.inmobicdn.net
 DOMAIN,sv-video.play.aiseet.atianqi.com
 DOMAIN,syh-imp.cdnjtzy.com
@@ -857,6 +871,7 @@ DOMAIN,tnc3-bjlgy.snssdk.com
 DOMAIN,tnc3-bjlgy.toutiaoapi.com
 DOMAIN,tobapplog.ctobsnssdk.com
 DOMAIN,toblog.ctobsnssdk.com
+DOMAIN,toblog.volceapplog.com
 DOMAIN,tpa-hcdn.iqiyi.com
 DOMAIN,tpc.googlesyndication-cn.com
 DOMAIN,tpc.googlesyndication.com
@@ -934,6 +949,7 @@ DOMAIN,vipgslb.hpplay.cn
 DOMAIN,virusinfo-cloudscan-cn.heytapmobi.com
 DOMAIN,vlive.qqvideo.tc.qq.com
 DOMAIN,volc.bj.ad.track.66mobi.com
+DOMAIN,vs.biz.weibo.com
 DOMAIN,vungle.com
 DOMAIN,w.l.qq.com
 DOMAIN,w1.askwai.com
@@ -941,6 +957,8 @@ DOMAIN,w1.gskwai.com
 DOMAIN,w1.kskwai.com
 DOMAIN,watson.microsoft.com
 DOMAIN,watson.telemetry.microsoft.com
+DOMAIN,wbapp.mobile.sina.cn
+DOMAIN,wbapp.uve.weibo.com
 DOMAIN,wcp.taobao.com
 DOMAIN,weather-analytics-events.apple.com
 DOMAIN,weather-community-drcn.weather.dbankcloud.cn
