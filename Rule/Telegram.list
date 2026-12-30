@@ -1,4 +1,4 @@
-# Telegram Rules - Fetched on 2026-12-29 10:10:00 GMT+8
+# Telegram Rules - Fetched on 2026-12-30 08:07:01 GMT+8
 
 DOMAIN-KEYWORD,telegram
 DOMAIN-SUFFIX,cdn-telegram.org
@@ -7,6 +7,7 @@ DOMAIN-SUFFIX,contest.com
 DOMAIN-SUFFIX,fragment.com
 DOMAIN-SUFFIX,graph.org
 DOMAIN-SUFFIX,quiz.directory
+DOMAIN-SUFFIX,stel.com
 DOMAIN-SUFFIX,t.me
 DOMAIN-SUFFIX,tdesktop.com
 DOMAIN-SUFFIX,telega.one
