@@ -1,4 +1,4 @@
-# CN Rules - Fetched on 2026-12-30 08:07:01 GMT+8
+# CN Rules - Fetched on 2026-12-31 08:20:39 GMT+8
 
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,ads3-normal-hl.zijieapi.com
@@ -10000,6 +10000,7 @@ DOMAIN-SUFFIX,aioptics.com
 DOMAIN-SUFFIX,aiotoolbox.com
 DOMAIN-SUFFIX,aip-gz.com
 DOMAIN-SUFFIX,aip.net
+DOMAIN-SUFFIX,aipage.cn
 DOMAIN-SUFFIX,aipage.com
 DOMAIN-SUFFIX,aipai.com
 DOMAIN-SUFFIX,aipaike.com
@@ -10775,6 +10776,7 @@ DOMAIN-SUFFIX,allsafeip.com
 DOMAIN-SUFFIX,allsaints.group
 DOMAIN-SUFFIX,allsaints.site
 DOMAIN-SUFFIX,allsaints.tv
+DOMAIN-SUFFIX,allsaintsapp.cn
 DOMAIN-SUFFIX,allsaintsm.com
 DOMAIN-SUFFIX,allsaintsmusic.com
 DOMAIN-SUFFIX,allschool.com
@@ -12048,7 +12050,9 @@ DOMAIN-SUFFIX,aso100.com
 DOMAIN-SUFFIX,aso114.com
 DOMAIN-SUFFIX,aso120.com
 DOMAIN-SUFFIX,asoasm.com
+DOMAIN-SUFFIX,asofme.cn
 DOMAIN-SUFFIX,asofme.com
+DOMAIN-SUFFIX,asofone.cn
 DOMAIN-SUFFIX,asofone.com
 DOMAIN-SUFFIX,asofone.xyz
 DOMAIN-SUFFIX,asosde.com
@@ -19582,6 +19586,7 @@ DOMAIN-SUFFIX,chaseyanyu.net
 DOMAIN-SUFFIX,chashebao.com
 DOMAIN-SUFFIX,chashudi.com
 DOMAIN-SUFFIX,chaspark.com
+DOMAIN-SUFFIX,chat.baidu.com
 DOMAIN-SUFFIX,chat.top
 DOMAIN-SUFFIX,chat2db-ai.com
 DOMAIN-SUFFIX,chat778.com
@@ -22569,6 +22574,7 @@ DOMAIN-SUFFIX,cn-5.com
 DOMAIN-SUFFIX,cn-ab.com
 DOMAIN-SUFFIX,cn-aci.com
 DOMAIN-SUFFIX,cn-beijing.aliyuncs.com
+DOMAIN-SUFFIX,cn-beijing.maas.aliyuncs.com
 DOMAIN-SUFFIX,cn-bldc.com
 DOMAIN-SUFFIX,cn-bowei.com
 DOMAIN-SUFFIX,cn-boxing.com
@@ -26666,6 +26672,7 @@ DOMAIN-SUFFIX,dashikou.com
 DOMAIN-SUFFIX,dashisx.com
 DOMAIN-SUFFIX,dashitech.com
 DOMAIN-SUFFIX,dashiyou.com
+DOMAIN-SUFFIX,dashscope.aliyuncs.com
 DOMAIN-SUFFIX,dashu.com
 DOMAIN-SUFFIX,dashubaba.com
 DOMAIN-SUFFIX,dashuju123.com
@@ -64541,6 +64548,7 @@ DOMAIN-SUFFIX,minigui.org
 DOMAIN-SUFFIX,minihaowan.com
 DOMAIN-SUFFIX,minimaituan.com
 DOMAIN-SUFFIX,minimax.chat
+DOMAIN-SUFFIX,minimax.cn
 DOMAIN-SUFFIX,minimax.io
 DOMAIN-SUFFIX,minimaxi.com
 DOMAIN-SUFFIX,mining120.com
@@ -65043,6 +65051,7 @@ DOMAIN-SUFFIX,modelers.cn
 DOMAIN-SUFFIX,modelltd.com
 DOMAIN-SUFFIX,modelones.com
 DOMAIN-SUFFIX,modelscope.ai
+DOMAIN-SUFFIX,modelscope.cn
 DOMAIN-SUFFIX,modelscope.net
 DOMAIN-SUFFIX,modelwhale.com
 DOMAIN-SUFFIX,modeng178.com
@@ -81230,6 +81239,7 @@ DOMAIN-SUFFIX,siliantecai.com
 DOMAIN-SUFFIX,siliaobaba.com
 DOMAIN-SUFFIX,siliaokelijixie.com
 DOMAIN-SUFFIX,silicon-magic.com
+DOMAIN-SUFFIX,siliconflow.cn
 DOMAIN-SUFFIX,silicongo.com
 DOMAIN-SUFFIX,siliconvisionlabs.com
 DOMAIN-SUFFIX,silikron.com
@@ -102770,6 +102780,7 @@ DOMAIN-SUFFIX,yixunwu.com
 DOMAIN-SUFFIX,yiya520.com
 DOMAIN-SUFFIX,yiyacht.com
 DOMAIN-SUFFIX,yiyaha.com
+DOMAIN-SUFFIX,yiyan.baidu.com
 DOMAIN-SUFFIX,yiyanche.com
 DOMAIN-SUFFIX,yiyang168.com
 DOMAIN-SUFFIX,yiyangadx.com
