@@ -119,6 +119,141 @@ test("Taobao unknown paths, unchanged data and parse failures finish once withou
   unchanged(run("js/adblock/taobao.js", { url: url.replace(".query/", ".queryOther/"), body: '{"data":{"resources":["normal"]}}' }));
 });
 
+test("Taobao 10.x cleans home promos/splash/searchText, UCP/UPP, PopLayer, MyTaobao SSE stream, and recommend feeds", () => {
+  const home = JSON.parse(run("js/adblock/taobao.js", {
+    url: "https://guide-acs.m.taobao.com/gw/mtop.taobao.wireless.home.newface.awesome.newget/1.0/",
+    body: JSON.stringify({
+      data: {
+        containers: {
+          newface_home_sub: {
+            base: {
+              homePagePopDatas: [{ businessID: "qualRegPop" }, { businessID: "Page_Home@float_banner" }],
+              topViewSplashSection: {
+                ext: { enableGeneralSplash: "true", updateCommercialSplash: "true", globalLimitInSingleDay: "3" },
+                sections: [{ sectionBizCode: "awesome_splash_0" }],
+              },
+              sections: [
+                { sectionBizCode: "recommend_gongge_uone_multi_biz_delta_support" },
+                { sectionBizCode: "recommend_zhengshi_zhuhuichang_1111", ext: { sectionCardType: "activity_algo" } },
+                { sectionBizCode: "home_0_guess_3" },
+              ],
+            },
+          },
+          newface_home_main: {
+            base: {
+              sections: [{
+                sectionBizCode: "DXSearchBar",
+                content: {
+                  searchText: {
+                    0: {
+                      displayText: "vivox300补贴",
+                      searchTextConfig: JSON.stringify({ displayText: "vivox300补贴", searchText: "vivox300补贴" }),
+                      searchBoxUrl: "https://s.m.taobao.com/h5entry",
+                      searchButtonUrl: "http://s.m.taobao.com/h5?q=vivox300",
+                    },
+                    1: { displayText: "热词2" },
+                  },
+                },
+              }],
+            },
+          },
+        },
+      },
+    }),
+  }).body);
+  const sub = home.data.containers.newface_home_sub.base;
+  assert.deepEqual(sub.homePagePopDatas, []);
+  assert.deepEqual(sub.topViewSplashSection.sections, []);
+  assert.equal(sub.topViewSplashSection.ext.enableGeneralSplash, "false");
+  assert.equal(sub.topViewSplashSection.ext.globalLimitInSingleDay, "0");
+  assert.deepEqual(sub.sections.map(s => s.sectionBizCode), ["recommend_gongge_uone_multi_biz_delta_support", "home_0_guess_3"]);
+  const st = home.data.containers.newface_home_main.base.sections[0].content.searchText;
+  assert.deepEqual(Object.keys(st), ["0"]);
+  assert.equal(st["0"].displayText, "");
+  assert.equal(st["0"].searchButtonUrl, "https://s.m.taobao.com/h5entry");
+  assert.equal(JSON.parse(st["0"].searchTextConfig).searchText, "");
+
+  const sseBody = [
+    "id: 1",
+    "event: resp",
+    "data: " + JSON.stringify({
+      api: "mtop.taobao.reborn.mclaren.stream",
+      data: {
+        hierarchy: [[{ moduleName: "headerModule" }], [{ moduleName: "orderModule" }], [{ moduleName: "couponCardModule" }], [{ moduleName: "basementTip" }]],
+        hierarchyLayer: { npsLayerModule: { moduleName: "npsLayerModule" } },
+      },
+    }),
+    "",
+    "id: 2",
+    "event: resp",
+    "data: " + JSON.stringify({
+      api: "mtop.taobao.reborn.mclaren.stream",
+      data: {
+        hierarchyData: {
+          benefitModule2024V2: { fields: { benefit: { benefitList: [{ title: "红包" }], guideBars: [{ preText: "点击领取今日红包" }] } } },
+          couponCardModule: { fields: { title: "领券中心" } },
+          basementTip: { fields: { nativeBasementData: {} } },
+        },
+      },
+    }),
+    "",
+  ].join("\n");
+  const sseOut = run("js/adblock/taobao.js", {
+    url: "https://trade-acs.m.taobao.com/gw/mtop.taobao.reborn.mclaren.stream/1.0/",
+    body: sseBody,
+  }).body;
+  const chunks = sseOut.split("\n").filter(l => l.startsWith("data: ")).map(l => JSON.parse(l.slice(6)));
+  assert.deepEqual(chunks[0].data.hierarchy.map(r => r[0].moduleName), ["headerModule", "orderModule"]);
+  assert.deepEqual(chunks[0].data.hierarchyLayer, {});
+  assert.equal(chunks[1].data.hierarchyData.couponCardModule, undefined);
+  assert.equal(chunks[1].data.hierarchyData.basementTip, undefined);
+  assert.deepEqual(chunks[1].data.hierarchyData.benefitModule2024V2.fields.benefit.guideBars, []);
+  assert.equal(chunks[1].data.hierarchyData.benefitModule2024V2.fields.benefit.benefitList.length, 1);
+
+  const rec = JSON.parse(run("js/adblock/taobao.js", {
+    url: "https://guide-acs.m.taobao.com/gw/mtop.relationrecommend.newfacerecommend.recommend/1.0/",
+    body: JSON.stringify({
+      data: {
+        containers: {
+          recommend_my_taobao: { base: { sections: [{ id: 1 }] } },
+          recommend_other: { base: { sections: [{ id: 2 }] } },
+        },
+      },
+    }),
+  }).body);
+  assert.deepEqual(rec.data.containers.recommend_my_taobao.base.sections, []);
+  assert.equal(rec.data.containers.recommend_other.base.sections.length, 1);
+
+  const ucp = JSON.parse(run("js/adblock/taobao.js", {
+    url: "https://guide-acs.m.taobao.com/gw/mtop.taobao.mp.ucp.forward.gateway/1.0/",
+    body: JSON.stringify({ data: { schemeMapCache: { "Page_Home@popup": {} }, globalPriority: ["1"] } }),
+  }).body);
+  assert.deepEqual(ucp.data.schemeMapCache, {});
+  assert.deepEqual(ucp.data.globalPriority, []);
+
+  const upp = JSON.parse(run("js/adblock/taobao.js", {
+    url: "https://guide-acs.m.taobao.com/gw/mtop.taobao.upp.service.gateway/2.0/",
+    body: JSON.stringify({ data: { policies: [{ id: 1 }], globalPriority: ["1"] } }),
+  }).body);
+  assert.deepEqual(upp.data.policies, []);
+  assert.deepEqual(upp.data.globalPriority, []);
+
+  const pop = JSON.parse(run("js/adblock/taobao.js", {
+    url: "https://poplayer.template.alibaba.com/6506ea3126a4404c8c70cb0885e1cf01.json",
+    body: JSON.stringify({ enable: true, configData: { neverShow: false, autoShow: true, component: [{ id: 1 }] } }),
+  }).body);
+  assert.equal(pop.enable, false);
+  assert.equal(pop.configData.neverShow, true);
+  assert.equal(pop.configData.autoShow, false);
+  assert.deepEqual(pop.configData.component, []);
+
+  const tbMod = read("Script/Taobao.sgmodule");
+  assert.match(tbMod, /appkey=21380790/);
+  assert.match(tbMod, /REJECT-NO-DROP/);
+  assert.match(tbMod, /header-replace Accept-Encoding gzip/);
+  assert.doesNotMatch(tbMod, /wireless\.home\.newface\.awesome\.get.*data="\{\}"/);
+});
+
 test("Xiaohongshu parser failures and unknown paths finish once", () => {
   const url = "https://edith.xiaohongshu.com/api/sns/v6/homefeed?fixture=1";
   for (const body of ["", "<html>error</html>", "null", "[]"]) unchanged(run("js/adblock/xiaohongshu.js", { url, body }));

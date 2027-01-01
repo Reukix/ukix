@@ -1,8 +1,8 @@
 #!name=淘宝去广告
-#!desc=过滤淘宝开屏广告
+#!desc=拦截淘宝 AMDC、非 HTTPS 私有连接与 zstd 压缩，过滤开屏、弹窗、首页热词与推广横幅、我的淘宝红包条/领券中心/猜你喜欢。
 #!category=去广告
-#!date=2026-11-16
-#!version=2026.11.16.2
+#!date=2027-01-02
+#!version=2027.01.02.1
 
 [Rule]
 DOMAIN,adashx.m.taobao.com,REJECT,extended-matching,pre-matching
@@ -11,6 +11,11 @@ DOMAIN,ems.youku.com,REJECT,extended-matching,pre-matching
 DOMAIN,hudong.alicdn.com,REJECT,extended-matching,pre-matching
 DOMAIN,h-adashx.ut.taobao.com,REJECT,extended-matching,pre-matching
 DOMAIN,ut.taobao.com,REJECT,extended-matching,pre-matching
+URL-REGEX,"(?i)^http:\/\/[^\/]+\/amdc\/mobileDispatch\?(?:[^#?&]+&)*appkey=21380790(?:&|$)",REJECT
+AND,((OR,((DOMAIN,acs.m.taobao.com),(DOMAIN,guide-acs.m.taobao.com),(DOMAIN,trade-acs.m.taobao.com))),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+
+[Header Rewrite]
+http-request (?i)^https:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?::443)?\/gw\/ header-replace Accept-Encoding gzip
 
 [Map Local]
 (?i)^https:\/\/acs\.m\.taobao\.com(?::443)?\/gw\/mtop\.fliggy\.crm\.screen\.(allresource|predict)(?:\/|\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -33,12 +38,14 @@ DOMAIN,ut.taobao.com,REJECT,extended-matching,pre-matching
 
 (?i)^https:\/\/(?:gw|heic)\.alicdn\.com(?::443)?\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
-(?i)^https:\/\/guide-acs\.m\.taobao\.com(?::443)?\/gw\/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get)(?:\/|\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/guide-acs\.m\.taobao\.com(?::443)?\/gw\/mtop\.taobao\.(?:volvo|homepage\.miniapp)\.secondfloor\.getconfig(?:\/|\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-移除淘宝开屏广告 = type=http-response, pattern=(?i)^https:\/\/guide-acs\.m\.taobao\.com(?::443)?\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)(?:\/|\?|$), script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/taobao.js?v=a8f972ae2cdd, requires-body=true,max-size=2097152,timeout=5
+移除淘宝开屏广告 = type=http-response, pattern=(?i)^https:\/\/guide-acs\.m\.taobao\.com(?::443)?\/gw\/mtop\.taobao\.(?:cloudvideo\.video\.query|wireless\.home\.(?:splash\.awesome\.get|newface\.awesome\.(?:get|newget))|mp\.ucp\.forward\.gateway|upp\.service\.gateway)(?:\/|\?|$), script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/taobao.js?v=dc5575f4685f, requires-body=true,max-size=2097152,timeout=5
 
-移除淘宝开屏广告 2 = type=http-response, pattern=(?i)^https:\/\/poplayer\.template\.alibaba\.com(?::443)?\/[\w-]+\.json(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/taobao.js?v=a8f972ae2cdd, requires-body=true,max-size=2097152,timeout=5
+移除淘宝开屏广告 2 = type=http-response, pattern=(?i)^https:\/\/poplayer\.template\.alibaba\.com(?::443)?\/[\w-]+\.json(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/taobao.js?v=dc5575f4685f, requires-body=true,max-size=2097152,timeout=5
+
+淘宝界面净化 = type=http-response, pattern=(?i)^https:\/\/(?:trade-acs\.m\.taobao\.com(?::443)?\/gw\/mtop\.taobao\.reborn\.mclaren\.(?:pageback\.)?stream|guide-acs\.m\.taobao\.com(?::443)?\/gw\/mtop\.relationrecommend\.newfacerecommend\.recommend)(?:\/|\?|$), script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/taobao.js?v=dc5575f4685f, requires-body=true,max-size=2097152,timeout=5
 
 [MITM]
-hostname = %APPEND% acs.m.taobao.com, gw.alicdn.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
+hostname = %APPEND% acs.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, gw.alicdn.com, heic.alicdn.com, poplayer.template.alibaba.com
