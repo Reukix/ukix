@@ -13,7 +13,7 @@
 
     var apps = ["tg", "sg", "turrit", "ime", "ng", "lingo", "rg"];
     var argument = typeof $argument === "string" ? $argument : "";
-    var app = argument.trim().toLowerCase().replace(/:(?:\/\/)?$/, "");
+    var app = argument.trim().toLowerCase().replace(/^app=/, "").replace(/:(?:\/\/)?$/, "");
     if (apps.indexOf(app) === -1) app = "tg";
 
     // 特殊用途路径不能被当作普通用户名；未实现的类型交回原网页处理。
@@ -24,13 +24,21 @@
     ).split(" ");
 
     function isUsername(value) {
-        return /^[A-Za-z0-9_]{1,32}$/.test(value) &&
+        // Telegram 用户名最少 4 位（Fragment NFT 用户名 4 位，普通用户名 5-32 位），
+        // 必须以字母开头、不含连续下划线且不能以下划线结尾。
+        return /^[A-Za-z](?!.*__)[A-Za-z0-9_]{2,30}[A-Za-z0-9]$/.test(value) &&
             reserved.indexOf(value.toLowerCase()) === -1;
     }
 
     function isID(value) {
         // ID 保留为字符串，避免大整数精度损失。
         return /^[1-9][0-9]*$/.test(value);
+    }
+
+    function isSlug(value, allowHyphen) {
+        return allowHyphen ?
+            /^[A-Za-z0-9_-]{1,64}$/.test(value) :
+            /^[A-Za-z0-9_]{1,64}$/.test(value);
     }
 
     function parseQuery(raw) {
@@ -66,16 +74,22 @@
     }
 
     function queryValue(query, name) {
+        var target = name.toLowerCase();
         for (var i = 0; i < query.length; i++) {
-            if (query[i].name === name) return query[i];
+            if (query[i].name.toLowerCase() === target) return query[i];
         }
         return null;
     }
 
+    function nonEmptyQuery(query, name) {
+        var item = queryValue(query, name);
+        return item && typeof item.value === "string" && item.value.length ? item.value : null;
+    }
+
     function makeTarget(action, fields, query, omitted) {
         var seen = Object.create(null);
-        // 路径决定目标，查询参数不能替换目标用户名、手机号或消息 ID。
-        ["domain", "phone", "channel", "post", "invite"].concat(omitted || []).forEach(function (name) {
+        // 路径决定目标，查询参数不能替换目标用户名、手机号、消息 ID 或资源标识。
+        ["domain", "phone", "channel", "post", "invite", "set", "slug", "lang", "story"].concat(omitted || []).forEach(function (name) {
             seen[name] = true;
         });
         var result = fields.map(function (field) {
@@ -118,6 +132,58 @@
             return makeTarget("join", [["invite", parts[1]]], query);
         }
 
+        // 贴纸包 / 自定义表情 / 文件夹 / 语言包 / 主题 / 礼物码。
+        if (first === "addstickers" && parts.length === 2 && isSlug(parts[1], false)) {
+            return makeTarget("addstickers", [["set", parts[1]]], query);
+        }
+        if (first === "addemoji" && parts.length === 2 && isSlug(parts[1], false)) {
+            return makeTarget("addemoji", [["set", parts[1]]], query);
+        }
+        if (first === "addlist" && parts.length === 2 && isSlug(parts[1], true)) {
+            return makeTarget("addlist", [["slug", parts[1]]], query);
+        }
+        if (first === "setlanguage" && parts.length === 2 && isSlug(parts[1], true)) {
+            return makeTarget("setlanguage", [["lang", parts[1]]], query);
+        }
+        if (first === "addtheme" && parts.length === 2 && isSlug(parts[1], true)) {
+            return makeTarget("addtheme", [["slug", parts[1]]], query);
+        }
+        if (first === "giftcode" && parts.length === 2 && isSlug(parts[1], true)) {
+            return makeTarget("giftcode", [["slug", parts[1]]], query);
+        }
+
+        // MTProxy / SOCKS5 代理配置链接。
+        if (first === "proxy" && parts.length === 1) {
+            var proxyServer = nonEmptyQuery(query, "server");
+            var proxyPort = nonEmptyQuery(query, "port");
+            var proxySecret = nonEmptyQuery(query, "secret");
+            if (proxyServer && proxyPort && isID(proxyPort) && proxySecret) {
+                return makeTarget("proxy", [
+                    ["server", proxyServer], ["port", proxyPort], ["secret", proxySecret]
+                ], query);
+            }
+            return null;
+        }
+        if (first === "socks" && parts.length === 1) {
+            var socksServer = nonEmptyQuery(query, "server");
+            var socksPort = nonEmptyQuery(query, "port");
+            if (socksServer && socksPort && isID(socksPort)) {
+                return makeTarget("socks", [
+                    ["server", socksServer], ["port", socksPort]
+                ], query);
+            }
+            return null;
+        }
+
+        // 分享链接：/share/url?url=...&text=... 或 /share?url=...。
+        if (first === "share" && (parts.length === 1 || (parts.length === 2 && parts[1].toLowerCase() === "url"))) {
+            var shareUrl = nonEmptyQuery(query, "url");
+            if (shareUrl) {
+                return makeTarget("msg_url", [["url", shareUrl]], query);
+            }
+            return null;
+        }
+
         // 私有消息 /c/channel/post、私有话题 /c/channel/thread/post。
         if (first === "c") {
             if (!isID(parts[1])) return null;
@@ -156,6 +222,9 @@
         }
         if (parts.length === 2 && isID(parts[1])) {
             return makeTarget("resolve", fields.concat([["post", parts[1]]]), query);
+        }
+        if (parts.length === 3 && parts[1].toLowerCase() === "s" && (isID(parts[2]) || parts[2].toLowerCase() === "live")) {
+            return makeTarget("resolve", fields.concat([["story", parts[2].toLowerCase()]]), query);
         }
         if (parts.length === 3 && isID(parts[1]) && isID(parts[2])) {
             return makeTarget("resolve", fields.concat([
