@@ -1,0 +1,34 @@
+#!name=懂球帝去广告
+#!desc=拦截懂球帝广告与彩票域名，屏蔽开屏/摇一摇/文章/信息流广告，并隐藏底栏预测、侧边栏红钻/会员/推广入口与比赛专家/方案/指数/情报。
+#!category=去广告
+#!date=2027-01-02
+#!version=2027.01.02.1
+
+[Rule]
+DOMAIN,ap.dongdianqiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,apimg.dongdianqiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,ap-static.dongdianqiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,dab.dongdianqiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,stat.dongdianqiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,sensors-log.dongdianqiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,footy.dongdianqiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,zc.dongdianqiu.com,REJECT,extended-matching,pre-matching
+DOMAIN,zcsd.xiaohongdan.com,REJECT,extended-matching,pre-matching
+DOMAIN,zf.xiaohongdan.com,REJECT,extended-matching,pre-matching
+DOMAIN,zcsd.aisportsapp.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdkquic.e.qq.com,REJECT,extended-matching,pre-matching
+
+[Map Local]
+(?i)^https:\/\/go-biz\.dongdianqiu\.com(?::443)?\/custom\/appLoading(?:\?|$) data-type=text data="{\"code\":0,\"message\":\"success\",\"data\":{\"image\":null}}" status-code=200 header="Content-Type:application/json"
+
+(?i)^https:\/\/api\.dongdianqiu\.com(?::443)?\/wallet\/banner\/match_expert(?:\?|$) data-type=text data="{\"code\":0,\"message\":\"success\",\"data\":{\"banner\":null}}" status-code=200 header="Content-Type:application/json"
+
+(?i)^https:\/\/api\.dongdianqiu\.com(?::443)?\/v3\/group\/prematch\/guessList\/?(?:\?|$) data-type=text data="{\"code\":0,\"message\":\"\",\"data\":{\"list\":[],\"total\":0,\"filter_tags\":[]}}" status-code=200 header="Content-Type:application/json"
+
+(?i)^https:\/\/cc\.xiaohongdan\.com(?::443)?\/h5\/ec\/kline\/api\/ data-type=text data="{\"code\":0,\"message\":\"\",\"data\":null}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+懂球帝去广告 = type=http-response, pattern=(?i)^https:\/\/(?:voc\.dongdianqiu\.com(?::443)?\/app\/adconfig|article\.dongdianqiu\.com(?::443)?\/common\/sidebar|detail\.dongdianqiu\.com(?::443)?\/v2\/article\/detail\/\d+|api\.dongdianqiu\.com(?::443)?\/(?:app\/config\/getteenagerinfo|v3\/(?:user\/config\/get|startup\/app\/(?:Global\/entrance|config\/mainMenu|miniprogram\/list)|device\/app\/device\/info|archive\/app\/tabs\/get(?:Meta)?[Ll]ists)|v2\/(?:zctab\/tabs|user\/is_login|config\/match_menu)|data\/(?:detail\/match\/\d+|match\/pre_analysis_v1\/\d+|index|tab\/(?:new|league\/new|fav_new)\b)))(?:\/|\?|$), script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/dongqiudi.js?v=75b543b29cee, requires-body=true, max-size=2097152, timeout=5
+
+[MITM]
+hostname = %APPEND% api.dongdianqiu.com, detail.dongdianqiu.com, article.dongdianqiu.com, voc.dongdianqiu.com, go-biz.dongdianqiu.com, cc.xiaohongdan.com
