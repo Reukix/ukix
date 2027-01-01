@@ -30,6 +30,8 @@
 
 `Script/YouTubeMusic.sgmodule` 用于 iOS YouTube Music 的播放去广告、后台播放和隐藏底栏升级入口。已在 9.46.3 版本验证这三项功能；顶部歌曲／视频切换保留原客户端行为。实现依赖该版本支持回退到普通播放器接口，其他版本需要按实际响应复核。使用前需启用 MITM 并信任 Surge 证书，同时避免叠加其他处理相同 YouTube 接口的脚本模块。
 
+`Script/Bilibili.sgmodule` 覆盖 Web、macOS 桌面端和 iOS／iPadOS 客户端（含国际版），在点播 JSON、网页 HTML SSR、直播 `getRoomPlayInfo` 与 App gRPC 响应阶段将 PCDN／MCDN 替换为官方 UPOS 镜像（兼容 `pre-matching` 屏蔽 PCDN 规则），并集成推荐／资源位去广告、隐藏未下发的锁定大会员画质选项、空降助手（进度条恰饭广告标记与空降弹幕）以及本地「年度超大会员」界面展示。使用前需启用 MITM 并停用其他处理相同 B 站接口的脚本模块。
+
 HTTPDNS 模块仅拦截列明的解析服务及已列明 IP 的解析路径，不再兜底封禁所有 IP 解析接口或整个 IP 的业务流量。KocoWidgets 模块要求 RevenueCat 请求头中的 App 标识与目标 App 一致，标识缺失或属于其他 App 时原样放行。拼多多取件页保留原站构建脚本，通过页面数据和推广元素清理广告。
 
 ## IP 质量检测
