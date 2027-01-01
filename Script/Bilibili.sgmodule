@@ -2,7 +2,7 @@
 #!desc=点播与直播播放接口响应级替换 PCDN/MCDN 为官方 UPOS 镜像，支持空降助手（进度条广告标记与空降弹幕），移除推荐/资源位广告卡片，拦截 PCDN 调度上报与漏网节点，兼容 pre-matching 屏蔽规则（Web / macOS / iOS 全端通用）
 #!category=媒体优化
 #!date=2027-01-02
-#!version=2027.01.02.8
+#!version=2027.01.02.9
 #!arguments=CDN:"upos-sz-mirrorali.bilivideo.com",BackupCDN:"upos-sz-mirrorcos.bilivideo.com",RewriteBcache:"false",LiveFilter:"true",RemoveAd:"true",FakeVip:"true",HideVipQuality:"true",SponsorBlock:"true",SponsorServer:"bsb.prts.cc"
 #!arguments-desc=CDN：主替换目标官方 CDN（默认 upos-sz-mirrorali.bilivideo.com，可选 upos-sz-mirrorcos.bilivideo.com / upos-sz-mirror08c.bilivideo.com / upos-sz-estgoss.bilivideo.com / upos-sz-estgcos.bilivideo.com 等）。BackupCDN：第二条官方备用 CDN，留空则不追加。RewriteBcache：是否连同自建 bcache（cn-*.bilivideo.com）一并替换，默认 false。LiveFilter：是否过滤直播接口（getRoomPlayInfo）中的 PCDN/MCDN 节点，默认 true。RemoveAd：是否移除首页推荐流、资源位（res/locs）及 App 信息流中的广告/小游戏推广卡片，默认 true。FakeVip：仅本地界面展示为年度超大会员标识（不解锁服务端付费权益），默认 true。HideVipQuality：隐藏当前账号无法播放的锁定大会员画质选项，使最高可选档位直接回落到可播最高清晰度，避免点击触发开通会员跳转，默认 true。SponsorBlock：是否启用空降助手（进度条恰饭广告分段标记与空降弹幕，支持 iOS gRPC 与 Web/macOS 桌面端），默认 true。SponsorServer：空降助手服务器域名，默认 bsb.prts.cc（可选 bsbsb.top）。
 
@@ -15,9 +15,6 @@ DOMAIN-SUFFIX,solseed.cn,REJECT-NO-DROP
 DOMAIN-SUFFIX,solseedr.cn,REJECT-NO-DROP
 DOMAIN-WILDCARD,*pcdn*.biliapi.net,REJECT-NO-DROP
 DOMAIN-WILDCARD,*pcdn*.bilivideo.com,REJECT-NO-DROP
-DEST-PORT,4480,REJECT-NO-DROP
-DEST-PORT,4483,REJECT-NO-DROP
-DEST-PORT,9102,REJECT-NO-DROP
 AND,((OR,((DOMAIN,api.bilibili.com),(DOMAIN,api.biliapi.net),(DOMAIN,api.biliapi.com),(DOMAIN,app.bilibili.com),(DOMAIN,app.biliapi.net),(DOMAIN,app.biliapi.com),(DOMAIN,grpc.biliapi.net),(DOMAIN,grpc.bilibili.com),(DOMAIN,grpc.biliapi.com),(DOMAIN,api.live.bilibili.com),(DOMAIN,api.live.biliapi.net),(DOMAIN,api.live.biliapi.com),(DOMAIN,www.bilibili.com),(DOMAIN,live.bilibili.com))),(PROTOCOL,QUIC)),REJECT
 
 [Header Rewrite]
