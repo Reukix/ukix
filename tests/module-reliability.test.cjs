@@ -49,6 +49,8 @@ test("HTTPDNS leaves the reported Bilibili resolver and normal IP traffic alone"
     "http://119.29.29.98/d?dn=example.com",
     "http://180.76.76.200/v1/resolv?host=example.com",
     "http://[240e:928:1400:10::25]:8080/httpdns/query?host=example.com",
+    "http://139.95.0.151/amdc/mobileDispatch?appkey=12431167&v=6.5",
+    "http://139.95.4.98/amdc/mobileDispatch?appkey=12431167&v=6.5",
   ]) assert.ok(rules.some(rule => rule.test(url)), url);
   assert.doesNotMatch(module, /^(?:IP-CIDR6?|DOMAIN-KEYWORD|USER-AGENT),/m);
   assert.doesNotMatch(module, /,DIRECT(?:,|$)/m);
@@ -228,12 +230,65 @@ test("FleaMarket filters feed ads when top configuration is absent or an unrelat
   assert.deepEqual(result.data.sections, input.data.sections.slice(0, 2));
   assert.equal(result.data.normal, "keep");
   assert.equal(Object.hasOwn(result.data, "homeTopList"), false);
-  const circle = { data: { circleList: [{ showInfo: { titleImage: "ad.jpg", text: "keep" } }] } };
-  assert.deepEqual(runJq("Script/FleaMarket.sgmodule", "circle", circle), { data: { circleList: [{ showInfo: { text: "keep" } }] } });
-  const personal = { data: { container: { sections: [{ template: { name: "my_fy1_header" }, item: {} }, { template: { name: "my_fy1_banner" } }, { template: { name: "my_fy1_tools" }, sectionBizCode: "entry2025", item: { tool: { exContent: { tools: null } } } }] }, ability: "ad" } };
+  const circle = {
+    data: {
+      circleList: [{ showInfo: { titleImage: "ad.jpg", atmosphereImageUrl: "bg.jpg", text: "keep" } }],
+      headList: [
+        { bizCode: "main", showInfo: { title: "首页", rightTagImage: { url: "badge.png" } } },
+        { bizCode: "market", showInfo: { title: "集市", rightTagImage: { url: "redbag.apng" } } },
+        { bizCode: "recycle", showInfo: { title: "回收" } },
+      ],
+      next: {
+        circleList: [{ showInfo: { titleImage: "ad2.jpg", text: "keep2" } }],
+        headList: [
+          { bizCode: "IDLE_CIRCLE", showInfo: { title: "圈子", rightTagImage: { url: "tag.png" } } },
+          { bizCode: "recycle", showInfo: { title: "回收" } },
+        ],
+      },
+    },
+  };
+  assert.deepEqual(runJq("Script/FleaMarket.sgmodule", "circle", circle), {
+    data: {
+      circleList: [{ showInfo: { text: "keep" } }],
+      headList: [
+        { bizCode: "main", showInfo: { title: "首页" } },
+        { bizCode: "market", showInfo: { title: "集市" } },
+      ],
+      next: {
+        circleList: [{ showInfo: { text: "keep2" } }],
+        headList: [{ bizCode: "IDLE_CIRCLE", showInfo: { title: "圈子" } }],
+      },
+    },
+  });
+  const personal = {
+    data: {
+      container: {
+        sections: [
+          { template: { name: "my_fy26_user_info" }, item: { level: { exContent: { tips: "记得每日来领经验值", levelVersion: "2" } }, collect: { value: 1 } } },
+          { template: { name: "my_fy26_trade" }, item: { buy: { value: "33" } } },
+          { template: { name: "my_fy26_recycle" }, sectionBizCode: "recycle202511", item: { recycle: {} } },
+          { template: { name: "my_fy25_appraise" }, item: {} },
+          { template: { name: "my_fy26_tools" }, sectionBizCode: "entry2025", item: { tool: { exContent: { tools: [[{ exContent: { id: 10, title: "借钱" } }, { exContent: { id: 5, title: "超强擦亮" } }, { exContent: { id: 21, title: "宝贝估价" } }]] } } } },
+          { template: null, sectionBizCode: "card2026", item: { card: {}, coin: {} } },
+        ],
+      },
+      ability: ["feeds"],
+    },
+  };
   const cleaned = runJq("Script/FleaMarket.sgmodule", "adapter", personal);
-  assert.deepEqual(cleaned.data.container.sections, [personal.data.container.sections[0], personal.data.container.sections[2]]);
+  assert.deepEqual(cleaned.data.container.sections.map(s => s.template.name), ["my_fy26_user_info", "my_fy26_trade", "my_fy26_tools"]);
+  assert.equal(cleaned.data.container.sections[0].item.level.exContent.levelVersion, "2");
+  assert.deepEqual(cleaned.data.container.sections[2].item.tool.exContent.tools, [[{ exContent: { id: 5, title: "超强擦亮" } }]]);
   assert.equal(cleaned.data.ability, undefined);
+
+  const moduleText = read("Script/FleaMarket.sgmodule");
+  const amdcRule = regexp(moduleText.match(/^URL-REGEX,"(.*)",REJECT$/m)[1]);
+  assert.ok(amdcRule.test("http://139.95.0.151/amdc/mobileDispatch?appkey=12431167&v=6.5&appVersion=7.28.40&cv=0"));
+  assert.ok(amdcRule.test("http://amdc.m.taobao.com/amdc/mobileDispatch?v=6.5&appkey=12431167"));
+  assert.equal(amdcRule.test("http://139.95.0.151/amdc/mobileDispatch?appkey=99999999"), false);
+  const splashRule = regexp(moduleText.split("\n").find(line => line.includes("idlecommerce\\.splash") && line.includes("data-type=")).split(" data-type=")[0]);
+  assert.ok(splashRule.test("https://acs.m.goofish.com/gw/mtop.taobao.idlecommerce.splash.ads/2.0"));
+  assert.ok(splashRule.test("https://acs.m.goofish.com/gw/mtop.taobao.idlecommerce.splash.async.ads/1.0"));
 });
 
 test("Pinduoduo cleans independent sections despite missing or malformed neighboring data", () => {

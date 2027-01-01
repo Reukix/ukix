@@ -1,8 +1,8 @@
 #!name=HTTPDNS拦截
 #!desc=拦截列明的解析服务与IP解析路径，保留普通IP访问
 #!category=去广告
-#!date=2026-11-16
-#!version=2026.11.16.1
+#!date=2027-01-02
+#!version=2027.01.02.1
 
 [Rule]
 DOMAIN,yyapp-httpdns.gslb.yy.com,REJECT,extended-matching
@@ -19,6 +19,7 @@ DOMAIN,resolver.msg.xiaomi.net,REJECT,extended-matching
 DOMAIN,httpdns.alicdn.com,REJECT,extended-matching
 DOMAIN,httpdns-api.aliyuncs.com,REJECT,extended-matching
 DOMAIN,httpdns-sc.aliyuncs.com,REJECT,extended-matching
+DOMAIN,amdc.m.taobao.com,REJECT,extended-matching
 DOMAIN,amdc.alipay.com,REJECT,extended-matching
 DOMAIN,ucdc.upaas.quark.cn,REJECT,extended-matching
 DOMAIN,httpdns.danuoyi.tbcache.com,REJECT,extended-matching
@@ -74,11 +75,7 @@ DOMAIN,tp2p.kg.qq.com,REJECT,extended-matching
 DOMAIN,httpdns.immomo.com,REJECT,extended-matching
 URL-REGEX,"^http:\/\/103\.44\.58\.64\/md\?",REJECT
 URL-REGEX,"^http:\/\/cdn\.wup\.huya\.com(?::80)?\/launch\/queryHttpDns(?:\?|$)",REJECT
-URL-REGEX,"^http:\/\/amdc\.m\.taobao\.com(?::80)?\/amdc\/mobileDispatch(?:\?|$)",REJECT
-URL-REGEX,"^http:\/\/47\.246\.103\.9\/amdc\/mobileDispatch(?:\?|$)",REJECT
-URL-REGEX,"^http:\/\/47\.246\.103\.10\/amdc\/mobileDispatch(?:\?|$)",REJECT
-URL-REGEX,"^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch(?:\?|$)",REJECT
-URL-REGEX,"^http:\/\/59\.82\.113\.219\/amdc\/mobileDispatch(?:\?|$)",REJECT
+URL-REGEX,"(?i)^http:\/\/[^\/]+\/amdc\/mobileDispatch(?:\?|$)",REJECT
 URL-REGEX,"^http:\/\/103\.37\.155\.60\/fetch(?:\?|$)",REJECT
 URL-REGEX,"^http:\/\/api\.weibo\.cn(?::80)?\/\d+\/httpdns\/config(?:\?|$)",REJECT
 URL-REGEX,"^http:\/\/api\.weibo\.cn(?::80)?\/httpdns\/config(?:\?|$)",REJECT
