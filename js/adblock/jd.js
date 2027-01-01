@@ -1,5 +1,5 @@
 /*
- * JD response cleanup for Surge, 2026.11.10.1.
+ * JD response cleanup for Surge, 2027.01.02.1.
  * Handles plaintext and base64 JSON without changing unrelated API responses.
  */
 (function () {
@@ -21,6 +21,13 @@
     "bottomXview", "float", "photoCeiling", "ruleFloat", "searchIcon",
     "topRotate", "tabBarAtmosphere",
   ]);
+  const equityPromoKeys = [
+    "bigSaleFloor", "cardList", "cardListStatic",
+  ];
+  const videoHbKeys = [
+    "popAlertInfo", "popSignInfo", "layerConfigInfo",
+    "layerGoldCoinCapsuleInfo", "popTipInfo",
+  ];
   const functionMatch = /[?&]functionId=([^&#]*)/i.exec(request.url);
   let functionId = "";
   try {
@@ -101,6 +108,28 @@
     return true;
   }
 
+  function setZero(object, key) {
+    if (!isObject(object) || !Object.prototype.hasOwnProperty.call(object, key)) return false;
+    if (Number(object[key]) === 0) return false;
+    object[key] = typeof object[key] === "string" ? "0" : 0;
+    return true;
+  }
+
+  function isInsertHomeFloor(floor) {
+    if (!isObject(floor) || floor.type !== "hybrid") return false;
+    const subFloors = floor.content?.subFloors;
+    return Array.isArray(subFloors)
+      && subFloors.some((sub) => isObject(sub) && Number(sub.isInsertFloor) === 1);
+  }
+
+  function isTejiaPromoFloor(floor) {
+    if (!isObject(floor)) return false;
+    if (floor.styleId === "00041260") return true;
+    const versionCode = String(floor.tNConfigInfo?.fullGroupVersionCode || "");
+    if (versionCode.includes("tejia_inRecommendFeed")) return true;
+    return floor.bizData?.boardParams?.eventTag === "GoodPriceTipsXViewEventTag";
+  }
+
   function cleanPayload(payload) {
     let changed = false;
     // A bare `images` array also occurs in normal shopping responses.
@@ -109,23 +138,43 @@
         || ["start", "startup", "getSplash"].includes(functionId));
     if (splash) {
       changed = clearList(payload, "images") || changed;
-      if (Object.prototype.hasOwnProperty.call(payload, "showTimesDaily")
-        && Number(payload.showTimesDaily) !== 0) {
-        payload.showTimesDaily = typeof payload.showTimesDaily === "string" ? "0" : 0;
-        changed = true;
-      }
+      changed = setZero(payload, "showTimesDaily") || changed;
       splashChanged = changed || splashChanged;
     }
+
     if (Array.isArray(payload.floorList)) {
-      const kept = payload.floorList.filter((floor) => !homeAds.has(floor?.type));
+      const kept = payload.floorList.filter((floor) => {
+        if (homeAds.has(floor?.type) || isInsertHomeFloor(floor)) return false;
+        if (functionId === "qryAppBabelFloors" && isTejiaPromoFloor(floor)) return false;
+        return true;
+      });
       if (kept.length !== payload.floorList.length) {
         payload.floorList = kept;
         changed = true;
       }
       changed = clearList(payload, "webViewFloorList") || changed;
+      changed = remove(payload, "promotionTabs") || changed;
     }
+
+    if (functionId === "qryAppBabelFloors") {
+      changed = clearList(payload, "floatLayerList") || changed;
+    }
+
+    if (functionId === "queryUpgradeMultiTab" && Array.isArray(payload.upgradeMultiTab?.topTabList)) {
+      for (const tab of payload.upgradeMultiTab.topTabList) {
+        const searchInfo = tab?.headInfo?.searchInfo;
+        if (isObject(searchInfo)) {
+          changed = clearList(searchInfo, "searchWords") || changed;
+        }
+      }
+    }
+
     if (Array.isArray(payload.floors)) {
-      const kept = payload.floors.filter((floor) => !floorAds.has(floor?.mId));
+      const kept = payload.floors.filter((floor) => {
+        if (floorAds.has(floor?.mId)) return false;
+        if (typeof floor?.refId === "string" && floor.refId.startsWith("threeInOneFloor")) return false;
+        return true;
+      });
       if (kept.length !== payload.floors.length) {
         payload.floors = kept;
         changed = true;
@@ -143,25 +192,100 @@
           }
         } else if (floor.mId === "userinfo") {
           changed = remove(data, "newPlusBlackCard") || changed;
+        } else if (typeof floor.refId === "string" && floor.refId.startsWith("equityFloor") && isObject(data.tnData)) {
+          for (const key of equityPromoKeys) {
+            changed = remove(data.tnData, key) || changed;
+          }
         }
       }
     }
+
+    if (functionId === "readCustomSurfaceList") {
+      changed = remove(payload, "aiJoy") || changed;
+      if (isObject(payload.tnConfig) && /dongdong/i.test(String(payload.tnConfig.templateId || ""))) {
+        changed = remove(payload, "tnConfig") || changed;
+      }
+      if (payload.isOpen === true) {
+        payload.isOpen = false;
+        changed = true;
+      }
+      for (const key of ["navType", "nextNavType", "navigationVersionType"]) {
+        changed = setZero(payload, key) || changed;
+      }
+      if (isObject(payload.modeMap)) {
+        for (const mode of Object.values(payload.modeMap)) {
+          if (!Array.isArray(mode?.navigationAll)) continue;
+          for (const item of mode.navigationAll) {
+            changed = setZero(item, "angleSwitch") || changed;
+          }
+        }
+      }
+    }
+
+    if (functionId === "cornerCarousel") {
+      changed = clearList(payload, "cornerInfoList") || changed;
+    }
+
+    if (functionId === "xview2Config") {
+      if (Array.isArray(payload.targets)) {
+        for (const target of payload.targets) {
+          if (isObject(target)) changed = clearList(target, "layers") || changed;
+        }
+      }
+      changed = clearList(payload, "splitLayers") || changed;
+    }
+
+    if (functionId === "videoHb_newCustomerHbLayer" && Object.prototype.hasOwnProperty.call(payload, "isShow")) {
+      changed = setZero(payload, "isShow") || changed;
+      changed = setZero(payload, "popHb") || changed;
+      if (payload.desktopWidgetFlag === true) {
+        payload.desktopWidgetFlag = false;
+        changed = true;
+      }
+      for (const key of videoHbKeys) {
+        changed = remove(payload, key) || changed;
+      }
+    }
+
+    if (/^uniformRecommend/i.test(functionId) && Array.isArray(payload.wareInfoList)) {
+      const kept = payload.wareInfoList.filter(
+        (item) => !(isObject(item) && (item.itemType === 66 || item.nonWareType === "NON_WARE_TEMPLATE"))
+      );
+      if (kept.length !== payload.wareInfoList.length) {
+        payload.wareInfoList = kept;
+        changed = true;
+      }
+    }
+
     if (functionId === "getTabHomeInfo" && isObject(payload.result)) {
       changed = remove(payload.result, "iconInfo") || changed;
       changed = remove(payload.result, "roofTop") || changed;
     }
+
     const monitors = [
       [payload.JDMessage?.socketmonitor, "isSocketEstablishedAhead"],
       [payload.JDMessage?.socketmonitor, "isSocketReport"],
       [payload.JDHttpToolKit?.httpdns, "httpdns"],
+      [payload.JDFoundationConfig?.brUpdateConfig, "dcbEnable"],
+      [payload.JDFoundationConfig?.brUpdateConfig, "appDcbEnable"],
+      [payload.JDTabBar?.immersiveNaviWithB, "value"],
+      [payload.JDTabBar?.StartSwitch2026, "value"],
     ];
     for (const [object, key] of monitors) {
-      if (isObject(object) && Object.prototype.hasOwnProperty.call(object, key)
-        && Number(object[key]) !== 0) {
-        object[key] = 0;
-        changed = true;
-      }
+      changed = setZero(object, key) || changed;
     }
+    if (isObject(payload.JDTabBar?.startSwitch2026Downgrade)
+      && Object.prototype.hasOwnProperty.call(payload.JDTabBar.startSwitch2026Downgrade, "value")
+      && Number(payload.JDTabBar.startSwitch2026Downgrade.value) !== 1) {
+      payload.JDTabBar.startSwitch2026Downgrade.value =
+        typeof payload.JDTabBar.startSwitch2026Downgrade.value === "string" ? "1" : 1;
+      changed = true;
+    }
+    if (isObject(payload.JDFoundationConfig?.brUpdateConfig)) {
+      changed = clearList(payload.JDFoundationConfig.brUpdateConfig, "dcbWhiteList") || changed;
+      changed = clearList(payload.JDFoundationConfig.brUpdateConfig, "coldStartWhitelist") || changed;
+    }
+
     return changed;
   }
 
@@ -187,7 +311,7 @@
   try {
     const decoded = unpack(response.body);
     if (!decoded || !cleanContainer(decoded.value)) return $done({});
-    console.log(`JD adblock 2026.11.10.1: ${splashChanged ? "splash" : "promotion/config"} updated`);
+    console.log(`JD adblock 2027.01.02.1: ${splashChanged ? "splash" : (functionId || "promotion/config")} updated`);
     return $done({ body: decoded.pack(decoded.value) });
   } catch (_) {
     return $done({});

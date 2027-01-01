@@ -385,7 +385,11 @@ test("JD script alone replaces its former duplicate jq monitor changes", () => {
   assert.equal(result.data.JDHttpToolKit.httpdns.httpdns, 0);
   assert.equal(result.data.JDMessage.socketmonitor.keep, true);
   assert.equal(result.data.normal, "keep");
-  assert.doesNotMatch(read("Script/JD.sgmodule"), /http-response-jq/);
+  const jdModule = read("Script/JD.sgmodule");
+  assert.doesNotMatch(jdModule, /http-response-jq/);
+  assert.match(jdModule, /^AND,\(\(DOMAIN,api\.m\.jd\.com\),\(NOT,\(\(PROTOCOL,HTTPS\)\)\),\(NOT,\(\(PROTOCOL,HTTP\)\)\)\),REJECT-NO-DROP$/m);
+  assert.match(jdModule, /header-replace Accept-Encoding gzip/);
+  assert.match(jdModule, /header-del Available-Dictionary/);
 });
 
 test("published script URLs match local contents and no module references a missing local script", () => {
